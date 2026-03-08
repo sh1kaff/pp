@@ -50,3 +50,4 @@ bash start.sh <THREADS_COUNT> <MATRIX_SIZE>
 ---
 
 ### 6. Видео работы программы
+https://github.com/user-attachments/assets/2a471213-0043-4581-b3bb-1b0bec9d0ccd

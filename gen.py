@@ -9,6 +9,8 @@ def generate_matrix(n, filename):
 
 if __name__ == "__main__":
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 100
+
     generate_matrix(n, "matrix_a.txt")
     generate_matrix(n, "matrix_b.txt")
-    print(f"Generated two {n}x{n} matrices.")
+
+    print(f"Сгенерированы 2 {n}x{n} матрицы.")

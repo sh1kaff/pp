@@ -15,16 +15,16 @@ def verify(file_a, file_b, file_res):
     # Вычисляем эталон
     py_res = np.dot(a, b)
     
-    # Сравниваем с допуском на ошибку округления
+    # Сравнение с допуском на ошибку округления
     if np.allclose(cpp_res, py_res, atol=1e-4):
-        print("VERIFICATION SUCCESSFUL ✅")
+        print("[+] Верификация пройдена!")
     else:
-        print("VERIFICATION FAILED ❌")
-        # Вывод максимальной разницы для отладки
-        print(f"Max diff: {np.max(np.abs(cpp_res - py_res))}")
+        print("[-] Верификация НЕ пройдена!")
+        
+        print(f"Максимальная разница: {np.max(np.abs(cpp_res - py_res))}")
 
 if __name__ == "__main__":
     if len(sys.argv) < 4:
-        print("Usage: python verify.py <a.txt> <b.txt> <res.txt>")
+        print("Синтаксис: python verify.py <a.txt> <b.txt> <res.txt>")
     else:
         verify(sys.argv[1], sys.argv[2], sys.argv[3])

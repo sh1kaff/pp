@@ -10,7 +10,6 @@
 
 using namespace std;
 
-// Функция для чтения матрицы из файла
 bool readMatrix(const string& filename, vector<double>& matrix, int& n) {
     ifstream in(filename);
     if (!in.is_open()) return false;
@@ -23,7 +22,6 @@ bool readMatrix(const string& filename, vector<double>& matrix, int& n) {
     return true;
 }
 
-// Функция для записи матрицы в файл
 void saveMatrix(const string& filename, const vector<double>& matrix, int n) {
     ofstream out(filename);
     out << n << endl;
@@ -86,7 +84,6 @@ int main(int argc, char* argv[]) {
 
     saveMatrix(fileRes, C, n);
 
-    // Вывод данных для отчета
     cout << "Task size (N): " << n << endl;
     cout << "Threads: " << numThreads << endl;
     cout << "Execution time: " << diff.count() << " seconds" << endl;

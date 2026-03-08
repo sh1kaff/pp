@@ -15,7 +15,7 @@ g++ -O3 -fopenmp main.cpp -o matrix_mult
 ```
 Запуск автоматического скрипта:
 ```bash
-
+bash start.sh <THREADS_COUNT> <MATRIX_SIZE>
 ```
 
 ---

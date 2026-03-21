@@ -9,7 +9,6 @@ def run(cmd):
     return p.stdout.strip(), p.stderr.strip(), p.returncode
 
 def main():
-    # Проверка типа MPI
     v_out, _, _ = run("mpiexec --version")
     is_openmpi = "Open MPI" in v_out
     flag = "--oversubscribe" if is_openmpi else ""
@@ -32,8 +31,6 @@ def main():
                 exec_time = "Error"
                 verif = "Crash"
             else:
-                # ГЛАВНОЕ ИСПРАВЛЕНИЕ: берем только первую строку вывода
-                # Это уберет дублирование чисел в таблице
                 exec_time = stdout.split('\n')[0].strip()
                 
                 v_out, _, _ = run(f"{PYTHON} verify.py matrix_a.txt matrix_b.txt res.txt")
@@ -41,7 +38,6 @@ def main():
             
             print(f"| {n:<10} | {p:<9} | {exec_time:<11} | {verif:<11} |")
 
-    # Чистка
     for f in ["matrix_a.txt", "matrix_b.txt", "res.txt", "matrix_mult_mpi"]:
         if os.path.exists(f): os.remove(f)
 

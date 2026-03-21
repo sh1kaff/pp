@@ -1,6 +1,5 @@
 #!/bin/bash
 
-# Если что-то пойдет не так — скрипт остановится
 set -e
 
 echo "--- Настройка окружения ---"
@@ -9,7 +8,6 @@ if [ ! -d ".venv" ]; then
 fi
 source .venv/bin/activate
 
-# Ставим numpy ПРЯМО ЗДЕСЬ, чтобы точно был
 echo "Проверка зависимостей..."
 # pip install numpy --quiet
 
@@ -21,5 +19,4 @@ then
 fi
 
 echo "--- Запуск тестов ---"
-# Запускаем скрипт уже внутри окружения
 python3 experiments.py

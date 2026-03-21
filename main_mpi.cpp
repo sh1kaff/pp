@@ -108,13 +108,9 @@ int main(int argc, char* argv[]) {
             fclose(f);
         }
 
-        // Печатаем ТОЛЬКО ОДНО число. 
-        // Используем printf и fflush для надежности в MPI
         printf("%.8f\n", max_time);
         fflush(stdout);
     }
-
-    // Ждем, пока ранг 0 закончит вывод, чтобы другие не "шумели" в консоль
     MPI_Barrier(MPI_COMM_WORLD);
     MPI_Finalize();
     return 0;

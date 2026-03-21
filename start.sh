@@ -1,29 +1,25 @@
-# $1 - количество потоков
-# $2 - размер матрицы
+#!/bin/bash
 
+# Если что-то пойдет не так — скрипт остановится
+set -e
+
+echo "--- Настройка окружения ---"
 if [ ! -d ".venv" ]; then
-    echo "Нет .venv, создаем..."
-    python -m venv .venv
-    echo -e "\n"
+    python3 -m venv .venv
 fi
-
-echo -e "Активируем окружение..."
 source .venv/bin/activate
 
-echo -e "\nУстанавливаем зависимости..."
-python -m pip install -r requirements.txt
+# Ставим numpy ПРЯМО ЗДЕСЬ, чтобы точно был
+echo "Проверка зависимостей..."
+# pip install numpy --quiet
 
-echo -e "\nГенерируем матрицы..."
-python gen.py ${2:-100}
+# Проверка MPI
+if ! command -v mpirun &> /dev/null
+then
+    echo "MPI не найден! Устанавливаем mpich..."
+    sudo apt update && sudo apt install -y mpich
+fi
 
-echo -e "\nКомпилируем C++ код..."
-g++ -O3 -fopenmp main.cpp -o matrix_mult
-
-echo -e "\nПеремножаем матрицы..."
-./matrix_mult matrix_a.txt matrix_b.txt res.txt ${1:-1}
-
-echo -e "\nПроверяем результат..."
-python verify.py matrix_a.txt matrix_b.txt res.txt
-
-echo -e "\nОчищаем результаты..."
-rm matrix_a.txt matrix_b.txt res.txt matrix_mult
+echo "--- Запуск тестов ---"
+# Запускаем скрипт уже внутри окружения
+python3 experiments.py

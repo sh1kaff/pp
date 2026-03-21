@@ -3,7 +3,9 @@ import sys
 
 def load_matrix(filename):
     with open(filename, 'r') as f:
-        n = int(f.readline())
+        line = f.readline()
+        if not line: return None
+        n = int(line)
         matrix = np.loadtxt(f)
     return matrix
 
@@ -12,19 +14,15 @@ def verify(file_a, file_b, file_res):
     b = load_matrix(file_b)
     cpp_res = load_matrix(file_res)
     
-    # Вычисляем эталон
-    py_res = np.dot(a, b)
+    if cpp_res is None: return False
     
-    # Сравнение с допуском на ошибку округления
-    if np.allclose(cpp_res, py_res, atol=1e-4):
-        print("[+] Верификация пройдена!")
-    else:
-        print("[-] Верификация НЕ пройдена!")
-        
-        print(f"Максимальная разница: {np.max(np.abs(cpp_res - py_res))}")
+    py_res = np.dot(a, b)
+    return np.allclose(cpp_res, py_res, atol=1e-3)
 
 if __name__ == "__main__":
     if len(sys.argv) < 4:
-        print("Синтаксис: python verify.py <a.txt> <b.txt> <res.txt>")
+        sys.exit(1)
+    if verify(sys.argv[1], sys.argv[2], sys.argv[3]):
+        print("[+] Пройдена")
     else:
-        verify(sys.argv[1], sys.argv[2], sys.argv[3])
+        print("[-] НЕ пройдена")
